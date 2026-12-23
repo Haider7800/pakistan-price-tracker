@@ -10,6 +10,8 @@ A short walkthrough video is in [docs/price-ledger-walkthrough.webm](docs/price-
 
 The app is a standard Next.js site. It reads a committed JSON snapshot. It does not write files while it runs, so it can deploy on Vercel.
 
+Live app: [pakistan-price-tracker.vercel.app](https://pakistan-price-tracker.vercel.app)
+
 ## The problem
 
 Food prices in Pakistan can change quickly. The official weekly tables are published as Excel files. This project turns those tables into a simple city and commodity view:
