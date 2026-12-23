@@ -1,0 +1,60 @@
+{
+  "built_at_utc": "2026-12-23T23:23:55.085188+00:00",
+  "pbs": {
+    "annex_files": 65,
+    "weeks": 65,
+    "first_week": "2025-04-30",
+    "last_week": "2026-12-17",
+    "cities_including_national": 18,
+    "items": 51,
+    "parsed_rows": 59670,
+    "rows_with_average_price": 59472,
+    "rows_missing_average_price": 198,
+    "change_rows": 58557,
+    "flagged_changes": 796,
+    "latest_week_flagged_changes": 9,
+    "food_items": 32
+  },
+  "wfp": {
+    "source_price_rows": 14430,
+    "food_retail_rows_with_price": 12212,
+    "markets_in_price_file": [
+      "Karachi",
+      "Lahore",
+      "Multan",
+      "Peshawar",
+      "Quetta"
+    ],
+    "commodities_food": [
+      "Beans(mash)",
+      "Eggs",
+      "Ghee (artificial)",
+      "Lentils (gram)",
+      "Lentils (masur)",
+      "Lentils (moong)",
+      "Milk",
+      "Oil (cooking)",
+      "Poultry",
+      "Rice (basmati, broken)",
+      "Rice (coarse)",
+      "Salt",
+      "Sugar",
+      "Wheat",
+      "Wheat flour"
+    ],
+    "first_date": "2004-01-15",
+    "last_date": "2026-10-15",
+    "distinct_dates": 274,
+    "markets_listed_in_markets_file": 234
+  },
+  "spike_rule": {
+    "percent_threshold": 8.0,
+    "zscore_threshold": 2.5,
+    "fallback_percent_if_short_history": 12.0,
+    "min_history_for_zscore": 6,
+    "zscore_window": 12,
+    "max_gap_days": 14,
+    "price_field": "avg_pkr",
+    "zero_prices": "PBS annexure zeros are treated as missing, not as free goods."
+  }
+}

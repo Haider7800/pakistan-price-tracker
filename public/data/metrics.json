@@ -1,0 +1,639 @@
+{
+  "inventory": {
+    "built_at_utc": "2026-12-23T23:23:55.085188+00:00",
+    "pbs": {
+      "annex_files": 65,
+      "weeks": 65,
+      "first_week": "2025-04-30",
+      "last_week": "2026-12-17",
+      "cities_including_national": 18,
+      "items": 51,
+      "parsed_rows": 59670,
+      "rows_with_average_price": 59472,
+      "rows_missing_average_price": 198,
+      "change_rows": 58557,
+      "flagged_changes": 796,
+      "latest_week_flagged_changes": 9,
+      "food_items": 32
+    },
+    "wfp": {
+      "source_price_rows": 14430,
+      "food_retail_rows_with_price": 12212,
+      "markets_in_price_file": [
+        "Karachi",
+        "Lahore",
+        "Multan",
+        "Peshawar",
+        "Quetta"
+      ],
+      "commodities_food": [
+        "Beans(mash)",
+        "Eggs",
+        "Ghee (artificial)",
+        "Lentils (gram)",
+        "Lentils (masur)",
+        "Lentils (moong)",
+        "Milk",
+        "Oil (cooking)",
+        "Poultry",
+        "Rice (basmati, broken)",
+        "Rice (coarse)",
+        "Salt",
+        "Sugar",
+        "Wheat",
+        "Wheat flour"
+      ],
+      "first_date": "2004-01-15",
+      "last_date": "2026-10-15",
+      "distinct_dates": 274,
+      "markets_listed_in_markets_file": 234
+    },
+    "spike_rule": {
+      "percent_threshold": 8.0,
+      "zscore_threshold": 2.5,
+      "fallback_percent_if_short_history": 12.0,
+      "min_history_for_zscore": 6,
+      "zscore_window": 12,
+      "max_gap_days": 14,
+      "price_field": "avg_pkr",
+      "zero_prices": "PBS annexure zeros are treated as missing, not as free goods."
+    }
+  },
+  "pbs_forecast": {
+    "task": "one_week_ahead_national_average_price",
+    "series": "PBS SPI national average retail prices for food items",
+    "holdout_weeks": [
+      "2026-10-29",
+      "2026-11-05",
+      "2026-11-12",
+      "2026-11-19",
+      "2026-11-26",
+      "2026-12-03",
+      "2026-12-10",
+      "2026-12-17"
+    ],
+    "holdout_rule": "The last 8 published weeks in the downloaded annexures are held out. Each forecast uses only prices from earlier weeks.",
+    "min_train_observations": 20,
+    "models": {
+      "naive": "Predict the last observed national average price.",
+      "moving_average": "Predict the mean of the last 4 observed national average prices.",
+      "holt": "Holt linear exponential smoothing with fixed alpha=0.4 and beta=0.2, fit only on earlier observations."
+    },
+    "scored_item_weeks": 256,
+    "items_scored": 32,
+    "metrics": {
+      "naive": {
+        "n": 256,
+        "mae_pkr": 5.3012,
+        "rmse_pkr": 17.1206,
+        "mape_pct": 1.6315
+      },
+      "moving_average": {
+        "n": 256,
+        "mae_pkr": 10.2089,
+        "rmse_pkr": 30.6348,
+        "mape_pct": 2.9489
+      },
+      "holt": {
+        "n": 256,
+        "mae_pkr": 6.9511,
+        "rmse_pkr": 18.9484,
+        "mape_pct": 2.5896
+      }
+    },
+    "holt_beats_naive_items": 4,
+    "moving_average_beats_naive_items": 0,
+    "per_item": [
+      {
+        "item": "Bananas (Kela) Local",
+        "n": 8,
+        "mae_naive": 1.0713,
+        "mae_moving_average": 2.2053,
+        "mae_holt": 7.768
+      },
+      {
+        "item": "Beef with Bone (Average Quality)",
+        "n": 8,
+        "mae_naive": 0.825,
+        "mae_moving_average": 2.7056,
+        "mae_holt": 1.7945
+      },
+      {
+        "item": "Bread plain (Small Size)",
+        "n": 8,
+        "mae_naive": 0.465,
+        "mae_moving_average": 1.4691,
+        "mae_holt": 0.8629
+      },
+      {
+        "item": "Chicken Farm Broiler (Live)",
+        "n": 8,
+        "mae_naive": 16.0663,
+        "mae_moving_average": 25.0034,
+        "mae_holt": 21.7311
+      },
+      {
+        "item": "Chilies Powder NATIONAL 200 gm Packet",
+        "n": 8,
+        "mae_naive": 0.0,
+        "mae_moving_average": 0.0,
+        "mae_holt": 0.1193
+      },
+      {
+        "item": "Cooked Beef at Average Hotel",
+        "n": 8,
+        "mae_naive": 0.275,
+        "mae_moving_average": 0.6831,
+        "mae_holt": 0.4039
+      },
+      {
+        "item": "Cooked Daal at Average Hotel",
+        "n": 8,
+        "mae_naive": 0.085,
+        "mae_moving_average": 0.3175,
+        "mae_holt": 0.382
+      },
+      {
+        "item": "Cooking Oil DALDA or Other Similar Brand (SN), 5 Litre Tin",
+        "n": 8,
+        "mae_naive": 7.965,
+        "mae_moving_average": 16.3894,
+        "mae_holt": 10.6632
+      },
+      {
+        "item": "Curd (Dahi) Loose",
+        "n": 8,
+        "mae_naive": 0.3487,
+        "mae_moving_average": 0.8959,
+        "mae_holt": 0.5822
+      },
+      {
+        "item": "Eggs Hen (Farm)",
+        "n": 8,
+        "mae_naive": 15.0625,
+        "mae_moving_average": 23.4766,
+        "mae_holt": 19.6333
+      },
+      {
+        "item": "Garlic (Lehsun)",
+        "n": 8,
+        "mae_naive": 4.8288,
+        "mae_moving_average": 10.8,
+        "mae_holt": 2.686
+      },
+      {
+        "item": "Gur (Average Quality)",
+        "n": 8,
+        "mae_naive": 1.1738,
+        "mae_moving_average": 1.4459,
+        "mae_holt": 1.1229
+      },
+      {
+        "item": "Milk fresh (Un-boiled)",
+        "n": 8,
+        "mae_naive": 0.2738,
+        "mae_moving_average": 0.6872,
+        "mae_holt": 0.6019
+      },
+      {
+        "item": "Mustard Oil (Average Quality)",
+        "n": 8,
+        "mae_naive": 0.565,
+        "mae_moving_average": 1.4531,
+        "mae_holt": 0.8512
+      },
+      {
+        "item": "Mutton (Average Quality)",
+        "n": 8,
+        "mae_naive": 0.7738,
+        "mae_moving_average": 2.2362,
+        "mae_holt": 2.0466
+      },
+      {
+        "item": "Onions",
+        "n": 8,
+        "mae_naive": 10.8175,
+        "mae_moving_average": 24.0484,
+        "mae_holt": 20.1583
+      },
+      {
+        "item": "Potatoes",
+        "n": 8,
+        "mae_naive": 1.995,
+        "mae_moving_average": 3.6612,
+        "mae_holt": 3.788
+      },
+      {
+        "item": "Powdered Milk NIDO 390 gm Polybag",
+        "n": 8,
+        "mae_naive": 2.9788,
+        "mae_moving_average": 7.5597,
+        "mae_holt": 3.9517
+      },
+      {
+        "item": "Pulse Gram",
+        "n": 8,
+        "mae_naive": 1.6887,
+        "mae_moving_average": 2.8147,
+        "mae_holt": 6.0805
+      },
+      {
+        "item": "Pulse Mash (Washed)",
+        "n": 8,
+        "mae_naive": 0.9188,
+        "mae_moving_average": 2.4472,
+        "mae_holt": 1.3132
+      },
+      {
+        "item": "Pulse Masoor (Washed)",
+        "n": 8,
+        "mae_naive": 0.9837,
+        "mae_moving_average": 1.4106,
+        "mae_holt": 1.9296
+      },
+      {
+        "item": "Pulse Moong (Washed)",
+        "n": 8,
+        "mae_naive": 0.7662,
+        "mae_moving_average": 1.7078,
+        "mae_holt": 0.9908
+      },
+      {
+        "item": "Rice Basmati Broken (Average Quality)",
+        "n": 8,
+        "mae_naive": 0.7725,
+        "mae_moving_average": 1.0978,
+        "mae_holt": 1.1265
+      },
+      {
+        "item": "Rice IRRI-6/9 (Sindh/Punjab)",
+        "n": 8,
+        "mae_naive": 0.1212,
+        "mae_moving_average": 0.2131,
+        "mae_holt": 0.2267
+      },
+      {
+        "item": "Salt Powdered (NATIONAL/SHAN) 800 gm Packet",
+        "n": 8,
+        "mae_naive": 0.285,
+        "mae_moving_average": 0.4978,
+        "mae_holt": 0.4619
+      },
+      {
+        "item": "Sugar Refined",
+        "n": 8,
+        "mae_naive": 1.0175,
+        "mae_moving_average": 1.9713,
+        "mae_holt": 0.8548
+      },
+      {
+        "item": "Tea Lipton Yellow Label 190 gm Packet",
+        "n": 8,
+        "mae_naive": 0.0,
+        "mae_moving_average": 0.0,
+        "mae_holt": 0.4324
+      },
+      {
+        "item": "Tea Prepared Ordinary",
+        "n": 8,
+        "mae_naive": 0.0725,
+        "mae_moving_average": 0.2072,
+        "mae_holt": 0.0911
+      },
+      {
+        "item": "Tomatoes",
+        "n": 8,
+        "mae_naive": 32.0675,
+        "mae_moving_average": 46.0209,
+        "mae_holt": 45.4654
+      },
+      {
+        "item": "Vegetable Ghee DALDA/HABIB 2.5 kg Tin",
+        "n": 8,
+        "mae_naive": 5.9525,
+        "mae_moving_average": 12.5737,
+        "mae_holt": 7.0031
+      },
+      {
+        "item": "Vegetable Ghee DALDA/HABIB or Other superior Quality 1 kg Pouch",
+        "n": 8,
+        "mae_naive": 1.6587,
+        "mae_moving_average": 4.2859,
+        "mae_holt": 1.7936
+      },
+      {
+        "item": "Wheat Flour Bag",
+        "n": 8,
+        "mae_naive": 57.7637,
+        "mae_moving_average": 126.3994,
+        "mae_holt": 55.5178
+      }
+    ],
+    "latest_week": "2026-12-17",
+    "latest_forecasts": [
+      {
+        "item": "Bananas (Kela) Local",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 128.28,
+        "naive_pkr": 128.28,
+        "moving_average_pkr": 127.2325,
+        "holt_pkr": 124.238
+      },
+      {
+        "item": "Beef with Bone (Average Quality)",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 1286.22,
+        "naive_pkr": 1286.22,
+        "moving_average_pkr": 1285.8,
+        "holt_pkr": 1288.4106
+      },
+      {
+        "item": "Bread plain (Small Size)",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 125.76,
+        "naive_pkr": 125.76,
+        "moving_average_pkr": 125.415,
+        "holt_pkr": 126.6058
+      },
+      {
+        "item": "Chicken Farm Broiler (Live)",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 390.14,
+        "naive_pkr": 390.14,
+        "moving_average_pkr": 431.8775,
+        "holt_pkr": 428.4854
+      },
+      {
+        "item": "Chilies Powder NATIONAL 200 gm Packet",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 372.39,
+        "naive_pkr": 372.39,
+        "moving_average_pkr": 372.39,
+        "holt_pkr": 372.3823
+      },
+      {
+        "item": "Cooked Beef at Average Hotel",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 326.13,
+        "naive_pkr": 326.13,
+        "moving_average_pkr": 325.98,
+        "holt_pkr": 326.6081
+      },
+      {
+        "item": "Cooked Daal at Average Hotel",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 179.41,
+        "naive_pkr": 179.41,
+        "moving_average_pkr": 179.2425,
+        "holt_pkr": 179.7438
+      },
+      {
+        "item": "Cooking Oil DALDA or Other Similar Brand (SN), 5 Litre Tin",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 3159.53,
+        "naive_pkr": 3159.53,
+        "moving_average_pkr": 3137.505,
+        "holt_pkr": 3154.8348
+      },
+      {
+        "item": "Curd (Dahi) Loose",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 259.84,
+        "naive_pkr": 259.84,
+        "moving_average_pkr": 259.735,
+        "holt_pkr": 260.5189
+      },
+      {
+        "item": "Eggs Hen (Farm)",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 322.46,
+        "naive_pkr": 322.46,
+        "moving_average_pkr": 326.7025,
+        "holt_pkr": 342.1504
+      },
+      {
+        "item": "Garlic (Lehsun)",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 441.91,
+        "naive_pkr": 441.91,
+        "moving_average_pkr": 432.545,
+        "holt_pkr": 443.8629
+      },
+      {
+        "item": "Gur (Average Quality)",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 219.77,
+        "naive_pkr": 219.77,
+        "moving_average_pkr": 224.3,
+        "holt_pkr": 222.1646
+      },
+      {
+        "item": "Milk fresh (Un-boiled)",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 221.11,
+        "naive_pkr": 221.11,
+        "moving_average_pkr": 221.11,
+        "holt_pkr": 221.5926
+      },
+      {
+        "item": "Mustard Oil (Average Quality)",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 574.08,
+        "naive_pkr": 574.08,
+        "moving_average_pkr": 572.8625,
+        "holt_pkr": 574.4625
+      },
+      {
+        "item": "Mutton (Average Quality)",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 2407.84,
+        "naive_pkr": 2407.84,
+        "moving_average_pkr": 2407.615,
+        "holt_pkr": 2410.106
+      },
+      {
+        "item": "Onions",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 104.37,
+        "naive_pkr": 104.37,
+        "moving_average_pkr": 116.925,
+        "holt_pkr": 99.4661
+      },
+      {
+        "item": "Potatoes",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 61.07,
+        "naive_pkr": 61.07,
+        "moving_average_pkr": 61.245,
+        "holt_pkr": 63.3289
+      },
+      {
+        "item": "Powdered Milk NIDO 390 gm Polybag",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 1124.08,
+        "naive_pkr": 1124.08,
+        "moving_average_pkr": 1127.4575,
+        "holt_pkr": 1120.8492
+      },
+      {
+        "item": "Pulse Gram",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 301.63,
+        "naive_pkr": 301.63,
+        "moving_average_pkr": 302.285,
+        "holt_pkr": 306.2493
+      },
+      {
+        "item": "Pulse Mash (Washed)",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 476.65,
+        "naive_pkr": 476.65,
+        "moving_average_pkr": 475.005,
+        "holt_pkr": 478.3366
+      },
+      {
+        "item": "Pulse Masoor (Washed)",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 266.49,
+        "naive_pkr": 266.49,
+        "moving_average_pkr": 267.47,
+        "holt_pkr": 268.0083
+      },
+      {
+        "item": "Pulse Moong (Washed)",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 349.33,
+        "naive_pkr": 349.33,
+        "moving_average_pkr": 349.9625,
+        "holt_pkr": 348.5746
+      },
+      {
+        "item": "Rice Basmati Broken (Average Quality)",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 215.54,
+        "naive_pkr": 215.54,
+        "moving_average_pkr": 216.8875,
+        "holt_pkr": 216.4181
+      },
+      {
+        "item": "Rice IRRI-6/9 (Sindh/Punjab)",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 154.7,
+        "naive_pkr": 154.7,
+        "moving_average_pkr": 154.475,
+        "holt_pkr": 154.501
+      },
+      {
+        "item": "Salt Powdered (NATIONAL/SHAN) 800 gm Packet",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 64.15,
+        "naive_pkr": 64.15,
+        "moving_average_pkr": 63.1475,
+        "holt_pkr": 63.7282
+      },
+      {
+        "item": "Sugar Refined",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 133.47,
+        "naive_pkr": 133.47,
+        "moving_average_pkr": 136.9675,
+        "holt_pkr": 134.4231
+      },
+      {
+        "item": "Tea Lipton Yellow Label 190 gm Packet",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 465.35,
+        "naive_pkr": 465.35,
+        "moving_average_pkr": 465.35,
+        "holt_pkr": 465.313
+      },
+      {
+        "item": "Tea Prepared Ordinary",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 67.45,
+        "naive_pkr": 67.45,
+        "moving_average_pkr": 67.3825,
+        "holt_pkr": 67.6174
+      },
+      {
+        "item": "Tomatoes",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 84.65,
+        "naive_pkr": 84.65,
+        "moving_average_pkr": 101.0125,
+        "holt_pkr": 88.1893
+      },
+      {
+        "item": "Vegetable Ghee DALDA/HABIB 2.5 kg Tin",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 1621.82,
+        "naive_pkr": 1621.82,
+        "moving_average_pkr": 1608.57,
+        "holt_pkr": 1620.4423
+      },
+      {
+        "item": "Vegetable Ghee DALDA/HABIB or Other superior Quality 1 kg Pouch",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 630.78,
+        "naive_pkr": 630.78,
+        "moving_average_pkr": 627.6925,
+        "holt_pkr": 631.6897
+      },
+      {
+        "item": "Wheat Flour Bag",
+        "last_week": "2026-12-17",
+        "last_price_pkr": 3356.21,
+        "naive_pkr": 3356.21,
+        "moving_average_pkr": 3304.9325,
+        "holt_pkr": 3416.4829
+      }
+    ],
+    "note": "Errors are in Pakistani rupees on the item's published unit. MAPE averages absolute percentage error across scored item-weeks. These figures describe this held-out slice only."
+  },
+  "wfp_forecast": {
+    "task": "one_month_ahead_retail_price",
+    "series": "WFP/HDX Pakistan retail food prices, non-food rows excluded",
+    "holdout_months": [
+      "2025-11-15",
+      "2025-12-15",
+      "2026-01-15",
+      "2026-02-15",
+      "2026-03-15",
+      "2026-04-15",
+      "2026-05-15",
+      "2026-06-15",
+      "2026-07-15",
+      "2026-08-15",
+      "2026-09-15",
+      "2026-10-15"
+    ],
+    "holdout_rule": "The last 12 months present in the downloaded WFP price file are held out. Each forecast uses only earlier months for that market and commodity. A series needs at least 24 earlier observations.",
+    "series_scored": 65,
+    "scored_points": 780,
+    "metrics": {
+      "naive": {
+        "n": 780,
+        "mae_pkr": 8.8151,
+        "rmse_pkr": 16.3023,
+        "mape_pct": 3.1857
+      },
+      "moving_average": {
+        "n": 780,
+        "mae_pkr": 11.9935,
+        "rmse_pkr": 20.0198,
+        "mape_pct": 4.444
+      },
+      "holt": {
+        "n": 780,
+        "mae_pkr": 12.5509,
+        "rmse_pkr": 20.6517,
+        "mape_pct": 4.7449
+      }
+    },
+    "models": {
+      "naive": "Predict the last observed retail price.",
+      "moving_average": "Predict the mean of the last 3 observed monthly prices.",
+      "holt": "Holt linear exponential smoothing with fixed alpha=0.4 and beta=0.2."
+    }
+  }
+}
